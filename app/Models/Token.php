@@ -56,9 +56,16 @@ class Token extends PersonalAccessToken
     #[Override]
     public static function findToken($token): ?PersonalAccessToken
     {
-        [, $token] = explode('-', $token, 2);
+        // Our tokens are "<prefix>-<secret>"; anything else is not a token.
+        if (! str_contains($token, '-')) {
+            return null;
+        }
 
-        return parent::findToken($token);
+        [, $secret] = explode('-', $token, 2);
+
+        return static::query()
+            ->where('token', hash('sha256', $secret))
+            ->first();
     }
 
     public function isExpired(): bool

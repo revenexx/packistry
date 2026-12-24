@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Http\RequestToken;
 use App\Models\Token;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -19,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Model::shouldBeStrict();
         Sanctum::usePersonalAccessTokenModel(Token::class);
+        Sanctum::getAccessTokenFromRequestUsing(RequestToken::from(...));
         JsonResource::withoutWrapping();
     }
 }
