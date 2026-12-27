@@ -1,7 +1,7 @@
-# Pinned to the patch release: 8.5.13 is the security release of
-# 2026-11-19 (timezone cache UAF, session and PHP-FPM fixes).
+# Pinned to the patch release: 8.5.14 is the security release of
+# 2026-12-17.
 # Dependabot (docker ecosystem) proposes later bumps.
-FROM php:8.5.13-alpine AS base
+FROM php:8.5.14-alpine AS base
 
 LABEL org.opencontainers.image.source="https://github.com/packistry/packistry"
 LABEL org.opencontainers.image.description="Packistry is a Composer repository for PHP packages Packistry is a Composer repository for PHP packages"
